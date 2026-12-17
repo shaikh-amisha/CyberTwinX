@@ -12,6 +12,7 @@ const dashboardState = {
 
     endpoint: {
         id: "Loading...",
+        ip: "Not detected",
         os: "Linux",
         telemetry: "ACTIVE"
     },
@@ -107,6 +108,8 @@ const dashboardElements = {
 
     lastUpdated:
         document.getElementById("lastUpdated"),
+
+    endpointIp: document.getElementById("endpointIp"),
 
     endpointName:
         document.getElementById("endpointName"),
@@ -346,6 +349,7 @@ async function fetchDashboardData() {
             error
         );
 
+        setText(dashboardElements.endpointIp, "IP Address: Unavailable");
         setText(
             dashboardElements.endpointName,
             "Backend unavailable"
@@ -372,6 +376,9 @@ function updateDashboardState(data) {
             data.endpoint?.endpointId ||
             data.agent.name ||
             "Unknown Endpoint";
+
+        dashboardState.endpoint.ip = data.endpoint?.ip && data.endpoint.ip !== "Unknown"
+            ? data.endpoint.ip : "Not detected";
 
         dashboardState.endpoint.os =
             data.endpoint?.operatingSystem ||
@@ -544,6 +551,8 @@ function updateTopbar() {
    ========================================================= */
 
 function updateOverview() {
+
+    setText(dashboardElements.endpointIp, `IP Address: ${dashboardState.endpoint.ip}`);
 
     setText(
         dashboardElements.endpointName,
