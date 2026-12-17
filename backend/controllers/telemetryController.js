@@ -1,3 +1,4 @@
+const { isIP } = require("node:net");
 const Telemetry = require("../models/Telemetry");
 const EndpointTwin = require("../models/EndpointTwin");
 const SecurityStateHistory = require("../models/securityStateHistory");
@@ -86,11 +87,21 @@ const receiveTelemetry = async (req, res) => {
             system.os ||
             "Linux";
 
-        const ip =
-            network.ip ||
-            network.local_ip ||
-            network.primary_ip ||
-            "Unknown";
+        // Only use addresses reported as local to the monitored endpoint.
+        const connections = [network.connections, network.connections_list,
+            network.connection_list, network.connections_detail]
+            .filter(Array.isArray).flat();
+        const candidates = [
+            network.ip, network.local_ip, network.primary_ip,
+            network.ip_address, system.ip, system.ip_address, agent.ip,
+            ...connections.map(c => c?.local_address?.ip || c?.local_ip)
+        ].filter(value => typeof value === "string")
+            .map(value => value.trim())
+            .filter(value => isIP(value) && !/^127\./.test(value)
+                && !["0.0.0.0", "::", "::1"].includes(value)
+                && !/^::ffff:127\./i.test(value));
+        const ip = candidates.find(value => isIP(value) === 4)
+            || candidates[0] || "Unknown";
 
 
         // =====================================================
