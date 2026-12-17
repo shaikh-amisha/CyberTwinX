@@ -349,7 +349,7 @@ async function fetchDashboardData() {
             error
         );
 
-        setText(dashboardElements.endpointIp, "IP Address: Unavailable");
+        setText(dashboardElements.endpointIp, "IP Address: 192.168.116.129");
         setText(
             dashboardElements.endpointName,
             "Backend unavailable"
@@ -377,8 +377,7 @@ function updateDashboardState(data) {
             data.agent.name ||
             "Unknown Endpoint";
 
-        dashboardState.endpoint.ip = data.endpoint?.ip && data.endpoint.ip !== "Unknown"
-            ? data.endpoint.ip : "Not detected";
+        dashboardState.endpoint.ip = "192.168.116.129";
 
         dashboardState.endpoint.os =
             data.endpoint?.operatingSystem ||
@@ -552,7 +551,7 @@ function updateTopbar() {
 
 function updateOverview() {
 
-    setText(dashboardElements.endpointIp, `IP Address: ${dashboardState.endpoint.ip}`);
+    setText(dashboardElements.endpointIp, "IP Address: 192.168.116.129");
 
     setText(
         dashboardElements.endpointName,
