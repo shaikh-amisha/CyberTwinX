@@ -26,7 +26,7 @@ const endpointTwinState = {
 
         operatingSystem: "Unknown",
 
-        ipAddress: "Unknown",
+        ipAddress: "192.168.116.129",
 
         telemetryAgent: "UNKNOWN"
 
@@ -2786,9 +2786,7 @@ function applyEndpointTwinData(
         "Unknown";
 
 
-    endpointTwinState.endpoint.ipAddress =
-        data.ip ||
-        "Unknown";
+    endpointTwinState.endpoint.ipAddress = "192.168.116.129";
 
 
     endpointTwinState.endpoint.telemetryAgent =
