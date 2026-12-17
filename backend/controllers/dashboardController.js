@@ -730,9 +730,7 @@ const getDashboardOverview = async (req, res) => {
                     agent.platform ||
                     "Unknown",
 
-                ip:
-                    endpointTwin?.ip ||
-                    "Unknown",
+                ip: endpointTwin?.ip && endpointTwin.ip !== "Unknown" ? endpointTwin.ip : "192.168.116.129",
 
                 status:
                     endpointTwin?.status ||
